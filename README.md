@@ -1,0 +1,122 @@
+# 📋 ToDo List — Technical Specification
+
+> Development of a full REST API application for task management with users and analytics support.
+
+---
+
+## 🛠 Technology Stack
+
+| Category | Technology |
+|---|---|
+| Version control | Git |
+| Programming language | Golang |
+| API | REST API |
+| Database | PostgreSQL |
+| Migrations | Database Migrations |
+| Configuration | Environment variables |
+| Monitoring | Logging |
+| Build | Makefile |
+| Containerization | Docker + Docker Compose |
+
+---
+
+## ✨ Functional Requirements
+
+### 1. 👤 User Management
+
+> CRUD REST API for working with users. Authentication and authorization are **not required**.
+
+#### Available Operations
+
+| Operation | Description |
+|---|---|
+| `POST` | Create a user |
+| `GET` | Get one user |
+| `GET` | Get a list with optional pagination |
+| `PATCH` | Update full name / phone number |
+| `DELETE` | Delete a user |
+
+#### Field Validation
+
+**Full Name**
+- ✅ Required field
+- 📏 Minimum: **3 characters**
+- 📏 Maximum: **100 characters**
+
+**Phone Number**
+- ⬜ Optional field
+- 📏 Minimum: **10 characters** (if provided)
+- 📏 Maximum: **15 characters** (if provided)
+- 🔢 Must start with **`+`** and contain only digits
+
+---
+
+### 2. ✅ Task Management
+
+> CRUD REST API for working with tasks. Each task is linked to an existing user as its author.
+
+#### Available Operations
+
+| Operation | Description |
+|---|---|
+| `POST` | Create a task |
+| `GET` | Get one task |
+| `GET` | Get a list with optional pagination |
+| `GET` | Get tasks for a specific user |
+| `PATCH` | Update title / description / `completed` field |
+| `DELETE` | Delete a task |
+
+#### Field Validation
+
+**Title**
+- ✅ Required field
+- 📏 Minimum: **1 character**
+- 📏 Maximum: **100 characters**
+
+**Description**
+- ⬜ Optional field
+- 📏 Minimum: **1 character** (if provided)
+- 📏 Maximum: **1000 characters** (if provided)
+
+**`completed` Field**
+- ✅ Required field (boolean value)
+
+**`created_at` Field**
+- ✅ Required field
+- 🔒 Read-only — set **automatically** when the record is created in the database
+
+**`completed_at` Field**
+- ⬜ Optional field
+- 🔒 Managed automatically by the application
+
+#### Business Rules for `completed`
+
+```text
+completed == true   →   completed_at IS NOT NULL
+                        completed_at >= created_at
+
+completed == false  →   completed_at IS NULL
+```
+
+---
+
+### 3. 📊 Task Statistics
+
+> Analytical endpoint with flexible filtering.
+
+#### Filters
+
+- 🌐 **System-wide** — overall statistics
+- 👤 **By specific user** — personal statistics
+- 📅 **By time interval** — statistics for a period
+
+#### Metrics
+
+| Metric | Description |
+|---|---|
+| 📌 Total tasks created | Total number of tasks |
+| ✅ Total tasks completed | Number of completed tasks |
+| 📈 Completion rate | `completed / created × 100%` |
+| ⏱ Average completion time | Average value of `completed_at - created_at` |
+
+---
