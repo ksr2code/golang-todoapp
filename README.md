@@ -20,6 +20,22 @@
 
 ---
 
+## 🏗 Middleware Architecture
+
+> Incoming HTTP requests pass through a layered middleware chain (from outermost to innermost) before reaching the target handler.
+
+![Middleware Architecture](./docs/middleware-architecture.jpeg)
+
+| Order | Layer | Purpose |
+| :--- | :--- | :--- |
+| 1 | `RequestID` | Assigns/propagates a unique identifier for each request |
+| 2 | `Logger` | Logs incoming request and outgoing response details |
+| 3 | `Panic` | Recovers from unexpected panics to prevent server crashes |
+| 4 | `Trace` | Records distributed tracing spans for performance monitoring |
+| 5 | `Handler` | Executes business logic (e.g., `CreateUser`) |
+
+---
+
 ## ✨ Functional Requirements
 
 ### 1. 👤 User Management
@@ -127,8 +143,6 @@ completed == false  →   completed_at IS NULL
 > Analytical endpoint with flexible filtering.
 
 #### REST API Schema
-
-### Statistics Feature
 
 | Functionality | API |
 | :--- | :--- |
