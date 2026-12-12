@@ -36,6 +36,17 @@
 | `PATCH` | Update full name / phone number |
 | `DELETE` | Delete a user |
 
+#### REST API Schema
+
+| Functionality | API |
+| :--- | :--- |
+| 1. Create a new user | `POST /users` |
+| 2. Get a list of users | `GET /users?limit={limit}&offset={offset}` |
+| 3. Get a specific user | `GET /users/{id}` |
+| 4. Update existing user information | `PATCH /users/{id}` |
+| 5. Delete an existing user | `DELETE /users/{id}` |
+
+
 #### Field Validation
 
 **Full Name**
@@ -65,6 +76,17 @@
 | `GET` | Get tasks for a specific user |
 | `PATCH` | Update title / description / `completed` field |
 | `DELETE` | Delete a task |
+
+
+#### REST API Schema
+
+| Functionality | API |
+| :--- | :--- |
+| 1. Create a new task | `POST /tasks` |
+| 2. Get a list of tasks | `GET /tasks?user_id={user_id}&limit={limit}&offset={offset}` |
+| 3. Get a specific task | `GET /tasks/{id}` |
+| 4. Update existing task information | `PATCH /tasks/{id}` |
+| 5. Delete an existing task | `DELETE /tasks/{id}` |
 
 #### Field Validation
 
@@ -103,6 +125,14 @@ completed == false  →   completed_at IS NULL
 ### 3. 📊 Task Statistics
 
 > Analytical endpoint with flexible filtering.
+
+#### REST API Schema
+
+### Statistics Feature
+
+| Functionality | API |
+| :--- | :--- |
+| 1. Get task statistics | `GET /statistics?user_id={user_id}&from={from}&to={to}` |
 
 #### Filters
 
