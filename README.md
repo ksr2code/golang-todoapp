@@ -24,7 +24,33 @@
 
 > Incoming HTTP requests pass through a layered middleware chain (from outermost to innermost) before reaching the target handler.
 
-![Middleware Architecture](./docs/middleware-architecture.jpeg)
+```mermaid
+flowchart LR
+    Req(("Incoming<br/>Request")) --> RequestID
+
+    subgraph RequestID ["1.RequestID"]
+        direction LR
+        subgraph Logger ["2.Logger"]
+            direction LR
+            subgraph Panic ["3.Panic"]
+                direction LR
+                subgraph Trace ["4.Trace"]
+                    direction LR
+                    Handler(("5.CreateUser"))
+                end
+            end
+        end
+    end
+
+    style Req fill:transparent,stroke:#94a3b8,stroke-dasharray:5 5
+    style Handler fill:transparent,stroke:#38bdf8,stroke-width:2px
+
+    style RequestID fill:transparent,rx:20,ry:20,stroke:#a855f7,stroke-dasharray:5 5
+    style Logger fill:transparent,rx:20,ry:20,stroke:#eab308,stroke-dasharray:5 5
+    style Panic fill:transparent,rx:20,ry:20,stroke:#ef4444,stroke-dasharray:5 5
+    style Trace fill:transparent,rx:20,ry:20,stroke:#22c55e,stroke-dasharray:5 5
+```
+
 
 | Order | Layer | Purpose |
 | :--- | :--- | :--- |
